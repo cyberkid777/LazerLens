@@ -1,0 +1,155 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:OsuMetric.Core.ViewModels"
+        xmlns:ic="using:FluentIcons.Avalonia"
+        xmlns:conv="using:OsuMetric.Desktop.Converters"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="1280" d:DesignHeight="800"
+        x:Class="OsuMetric.Desktop.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        Background="{StaticResource WindowBackgroundBrush}"
+        Title="Lazer Lens"
+        Width="1280" Height="800" MinWidth="960" MinHeight="600">
+
+    <Window.Resources>
+        <conv:SymbolNameConverter x:Key="SymbolNameConverter" />
+    </Window.Resources>
+
+    <Grid RowDefinitions="*,Auto">
+
+        <!-- ── Top area: Sidebar | (Header / Content) ─────────────────────── -->
+        <Grid Grid.Row="0" ColumnDefinitions="Auto,*">
+
+            <!-- Sidebar -->
+            <Border Grid.Column="0"
+                    ClipToBounds="True"
+                    Background="{StaticResource SecondaryBackgroundBrush}"
+                    Width="{Binding IsSidebarExpanded, Converter={x:Static conv:BoolToSidebarWidthConverter.Instance}}">
+                <Border.Transitions>
+                    <Transitions>
+                        <DoubleTransition Property="Width" Duration="0:0:0.2" Easing="CubicEaseOut" />
+                    </Transitions>
+                </Border.Transitions>
+
+                <!-- Background="Transparent" (not default null) so the whole DockPanel stays
+                     hit-test visible, including the gaps between nav buttons — otherwise pointer
+                     events fall through to the Border behind it there, firing a spurious Exited. -->
+                <DockPanel Background="Transparent"
+                           PointerEntered="OnSidebarPointerEntered" PointerExited="OnSidebarPointerExited">
+                    <!-- Logo -->
+                    <Border DockPanel.Dock="Top" Height="64" ClipToBounds="True">
+                        <TextBlock Text="Lazer Lens"
+                                   Classes="CardTitle"
+                                   Foreground="{StaticResource PrimaryAccentBrush}"
+                                   Margin="20,0"
+                                   VerticalAlignment="Center"
+                                   IsVisible="{Binding IsSidebarExpanded}" />
+                    </Border>
+
+                    <!-- Navigation -->
+                    <ItemsControl ItemsSource="{Binding NavigationItems}" Margin="8,8" ClipToBounds="True">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:NavigationItem" x:CompileBindings="False">
+                                <Button Command="{Binding $parent[Window].DataContext.NavigateToItemCommand}"
+                                        CommandParameter="{Binding}"
+                                        Classes.Selected="{Binding IsSelected}"
+                                        Classes="NavItem"
+                                        HorizontalAlignment="Stretch"
+                                        HorizontalContentAlignment="Left"
+                                        ClipToBounds="True">
+                                    <StackPanel Orientation="Horizontal" Spacing="14">
+                                        <ic:SymbolIcon Symbol="{Binding Symbol, Converter={StaticResource SymbolNameConverter}}"
+                                                        IconVariant="Regular"
+                                                        FontSize="20" />
+                                        <TextBlock Text="{Binding Label}"
+                                                   VerticalAlignment="Center"
+                                                   IsVisible="{Binding $parent[Window].DataContext.IsSidebarExpanded}" />
+                                    </StackPanel>
+                                </Button>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </DockPanel>
+            </Border>
+
+            <!-- Header + Content -->
+            <Grid Grid.Column="1" RowDefinitions="64,*">
+
+                <!-- Header -->
+                <Border Grid.Row="0"
+                        Background="{StaticResource WindowBackgroundBrush}"
+                        BorderBrush="{StaticResource SecondaryBackgroundBrush}"
+                        BorderThickness="0,0,0,1">
+                    <Grid ColumnDefinitions="*,Auto" Margin="24,0">
+                        <TextBox Grid.Column="0"
+                                  PlaceholderText="Search scores, beatmaps, mappers..."
+                                  VerticalAlignment="Center"
+                                  MaxWidth="420"
+                                  HorizontalAlignment="Left" />
+
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                            <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center"
+                                        IsVisible="{Binding IsAnalyzingScores}" Margin="0,0,4,0">
+                                <TextBlock Text="{Binding AnalysisStatusText}" Classes="Caption" VerticalAlignment="Center" />
+                                <ProgressBar Classes="Accent" Width="160" Height="6" VerticalAlignment="Center"
+                                             Minimum="0" Maximum="1"
+                                             IsIndeterminate="{Binding AnalysisProgressIsIndeterminate}"
+                                             Value="{Binding AnalysisProgressFraction}" />
+                            </StackPanel>
+
+                            <Button Classes="Icon" ToolTip.Tip="Analyze Scores"
+                                    Command="{Binding AnalyzeScoresCommand}"
+                                    IsEnabled="{Binding !IsAnalyzingScores}">
+                                <ic:SymbolIcon Symbol="ArrowSync" IconVariant="Regular" FontSize="18" />
+                            </Button>
+
+                            <Button Classes="Icon" ToolTip.Tip="Settings"
+                                    Command="{Binding NavigateToItemCommand}"
+                                    CommandParameter="{Binding NavigationItems[5]}">
+                                <ic:SymbolIcon Symbol="Settings" IconVariant="Regular" FontSize="18" />
+                            </Button>
+                            <Button Classes="Icon" ToolTip.Tip="Player Profile"
+                                    Command="{Binding NavigateToItemCommand}"
+                                    CommandParameter="{Binding NavigationItems[4]}">
+                                <ic:SymbolIcon Symbol="Person" IconVariant="Regular" FontSize="18" />
+                            </Button>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- Active page -->
+                <ContentControl Grid.Row="1" Content="{Binding CurrentPage}" />
+            </Grid>
+        </Grid>
+
+        <!-- ── Music Player (docked bottom) ────────────────────────────────── -->
+        <Border Grid.Row="1"
+                Height="64"
+                Background="{StaticResource SecondaryBackgroundBrush}"
+                BorderBrush="{StaticResource CardBackgroundBrush}"
+                BorderThickness="0,1,0,0">
+            <Grid ColumnDefinitions="Auto,*,Auto" Margin="16,0">
+                <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                    <Border Width="40" Height="40" CornerRadius="{StaticResource ImageCornerRadius}"
+                            Background="{StaticResource CardBackgroundBrush}" />
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="No track playing" Classes="CardTitle" FontSize="14" />
+                        <TextBlock Text="Play a score to preview its music" Classes="Caption" />
+                    </StackPanel>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="12"
+                            HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <Button Classes="Icon" ToolTip.Tip="Play">
+                        <ic:SymbolIcon Symbol="Play" IconVariant="Filled" FontSize="18" />
+                    </Button>
+                </StackPanel>
+
+                <TextBlock Grid.Column="2" Text="Ready" Classes="Caption" VerticalAlignment="Center" />
+            </Grid>
+        </Border>
+
+    </Grid>
+</Window>

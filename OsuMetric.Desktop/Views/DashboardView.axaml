@@ -1,0 +1,113 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:OsuMetric.Core.ViewModels"
+             xmlns:controls="using:OsuMetric.Desktop.Controls"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="1100" d:DesignHeight="800"
+             x:DataType="vm:DashboardViewModel"
+             x:Class="OsuMetric.Desktop.Views.DashboardView">
+
+    <ScrollViewer>
+        <StackPanel Margin="24" Spacing="20">
+
+            <!-- Hero -->
+            <Border Classes="StatTile" Margin="0" Padding="20">
+                <Grid ColumnDefinitions="*,Auto">
+                    <StackPanel Grid.Column="0" Spacing="8">
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <TextBlock Text="Player" Classes="Caption" VerticalAlignment="Center" />
+                            <ComboBox ItemsSource="{Binding AvailablePlayers}" SelectedItem="{Binding SelectedPlayer}" MinWidth="160" />
+                            <ComboBox ItemsSource="{Binding AvailableRulesets}" SelectedItem="{Binding SelectedRuleset}" MinWidth="100" />
+                        </StackPanel>
+                        <TextBlock Classes="Heading">
+                            <Run Text="Welcome back, " /><Run Text="{Binding SelectedPlayer}" /><Run Text="!" />
+                        </TextBlock>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="24" VerticalAlignment="Center">
+                        <StackPanel>
+                            <TextBlock Text="Scores" Classes="Caption" HorizontalAlignment="Right" />
+                            <TextBlock Text="{Binding TotalScores}" Classes="CardTitle" HorizontalAlignment="Right" />
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="Last played" Classes="Caption" HorizontalAlignment="Right" />
+                            <TextBlock Text="{Binding LastPlayedText}" Classes="CardTitle" HorizontalAlignment="Right" />
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="Replay coverage" Classes="Caption" HorizontalAlignment="Right" />
+                            <TextBlock Text="{Binding ReplayCoverage, StringFormat=P0}" Classes="CardTitle" HorizontalAlignment="Right" />
+                        </StackPanel>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <TextBlock Text="No scores yet — click Analyze Scores in the header first."
+                       Classes="Caption" IsVisible="{Binding !HasData}"
+                       HorizontalAlignment="Center" Margin="0,60" />
+
+            <Grid ColumnDefinitions="*,*" IsVisible="{Binding HasData}">
+                <!-- Skill Radar -->
+                <Border Grid.Column="0" Classes="StatTile" Margin="0,0,10,0" Padding="16">
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="Skill Radar" Classes="CardTitle" />
+                        <controls:RadarChart Values="{Binding RadarValues}"
+                                              Labels="{Binding RadarLabels}"
+                                              Height="320" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Skill Distribution -->
+                <Border Grid.Column="1" Classes="StatTile" Margin="10,0,0,0" Padding="16">
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="Skill Distribution" Classes="CardTitle" />
+                        <ItemsControl ItemsSource="{Binding SkillDistribution}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:SkillDisplayItem">
+                                    <Grid ColumnDefinitions="130,*,46" Margin="0,5">
+                                        <TextBlock Grid.Column="0" Text="{Binding Name}" Classes="Caption" VerticalAlignment="Center" />
+                                        <ProgressBar Grid.Column="1" Classes="Accent" Minimum="0" Maximum="1"
+                                                     Value="{Binding Value, Mode=OneWay}" Height="8" Margin="8,0" />
+                                        <TextBlock Grid.Column="2" Text="{Binding Value, StringFormat=P0}" Classes="Caption"
+                                                   HorizontalAlignment="Right" VerticalAlignment="Center" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Personal statistics -->
+            <StackPanel Spacing="10" IsVisible="{Binding HasData}">
+                <TextBlock Text="Personal Statistics" Classes="CardTitle" />
+                <WrapPanel>
+                    <Border Classes="StatTile">
+                        <StackPanel>
+                            <TextBlock Text="Average Accuracy" Classes="Caption" />
+                            <TextBlock Text="{Binding AverageAccuracy, StringFormat=P2}" Classes="CardTitle" FontSize="18" />
+                        </StackPanel>
+                    </Border>
+                    <Border Classes="StatTile">
+                        <StackPanel>
+                            <TextBlock Text="Average Stars" Classes="Caption" />
+                            <TextBlock Text="{Binding AverageStars, StringFormat=N2}" Classes="CardTitle" FontSize="18" />
+                        </StackPanel>
+                    </Border>
+                    <Border Classes="StatTile">
+                        <StackPanel>
+                            <TextBlock Text="Highest PP" Classes="Caption" />
+                            <TextBlock Text="{Binding HighestPP, StringFormat=N0}" Classes="CardTitle" FontSize="18" />
+                        </StackPanel>
+                    </Border>
+                    <Border Classes="StatTile">
+                        <StackPanel>
+                            <TextBlock Text="Most Played" Classes="Caption" />
+                            <TextBlock Text="{Binding MostPlayedLabel}" Classes="CardTitle" FontSize="18" />
+                        </StackPanel>
+                    </Border>
+                </WrapPanel>
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

@@ -1,0 +1,24 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <!-- Background layers -->
+  <Color x:Key="WindowBackgroundColor">#15171C</Color>
+  <Color x:Key="SecondaryBackgroundColor">#1B1E24</Color>
+  <Color x:Key="CardBackgroundColor">#20242B</Color>
+  <Color x:Key="ElevatedCardColor">#252A33</Color>
+  <Color x:Key="PopupBackgroundColor">#2B3038</Color>
+
+  <!-- Accent -->
+  <Color x:Key="PrimaryAccentColor">#FF66AA</Color>
+  <Color x:Key="SecondaryAccentColor">#4FC3F7</Color>
+  <Color x:Key="SuccessColor">#5DD39E</Color>
+  <Color x:Key="WarningColor">#FFC857</Color>
+  <Color x:Key="DangerColor">#FF5D73</Color>
+
+  <!-- Text -->
+  <Color x:Key="TextPrimaryColor">#FFFFFF</Color>
+  <Color x:Key="TextSecondaryColor">#C9CDD3</Color>
+  <Color x:Key="TextMutedColor">#9198A4</Color>
+  <Color x:Key="TextDisabledColor">#666D78</Color>
+
+</ResourceDictionary>

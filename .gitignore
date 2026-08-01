@@ -1,0 +1,24 @@
+# Build output
+bin/
+obj/
+
+# IDE
+.vs/
+.vscode/
+*.user
+*.suo
+
+# Generated data — personal, not for repo
+analysis.json
+scores.json
+player_profile.json
+
+# Generated code (Fody/source generators)
+generated/
+
+# OS
+Thumbs.db
+.DS_Store
+publish/
+
+bin/

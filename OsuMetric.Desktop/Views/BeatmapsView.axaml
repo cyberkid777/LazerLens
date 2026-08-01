@@ -1,0 +1,9 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:OsuMetric.Core.ViewModels"
+             x:DataType="vm:BeatmapsViewModel"
+             x:Class="OsuMetric.Desktop.Views.BeatmapsView">
+    <Grid Margin="24">
+        <TextBlock Classes="Heading" Text="{Binding Title}" />
+    </Grid>
+</UserControl>

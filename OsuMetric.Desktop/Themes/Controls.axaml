@@ -1,0 +1,148 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <!-- Sidebar navigation row -->
+  <Style Selector="Button.NavItem">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}" />
+    <Setter Property="CornerRadius" Value="{StaticResource ButtonCornerRadius}" />
+    <Setter Property="Padding" Value="12,10" />
+    <Setter Property="Margin" Value="0,2" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Transitions">
+      <Transitions>
+        <BrushTransition Property="Background" Duration="0:0:0.15" />
+      </Transitions>
+    </Setter>
+  </Style>
+  <Style Selector="Button.NavItem:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="{StaticResource CardBackgroundBrush}" />
+  </Style>
+  <Style Selector="Button.NavItem.Selected /template/ ContentPresenter">
+    <Setter Property="Background" Value="{StaticResource ElevatedCardBrush}" />
+  </Style>
+  <Style Selector="Button.NavItem.Selected">
+    <Setter Property="Foreground" Value="{StaticResource PrimaryAccentBrush}" />
+  </Style>
+
+  <!-- Square icon button (header, music player) -->
+  <Style Selector="Button.Icon">
+    <Setter Property="Width" Value="40" />
+    <Setter Property="Height" Value="40" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}" />
+    <Setter Property="CornerRadius" Value="{StaticResource ButtonCornerRadius}" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Transitions">
+      <Transitions>
+        <BrushTransition Property="Background" Duration="0:0:0.15" />
+      </Transitions>
+    </Setter>
+  </Style>
+  <Style Selector="Button.Icon:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="{StaticResource CardBackgroundBrush}" />
+  </Style>
+
+  <!-- Score card -->
+  <Style Selector="Button.ScoreCardButton">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="RenderTransformOrigin" Value="50%,50%" />
+    <Setter Property="RenderTransform" Value="scale(1)" />
+    <Setter Property="Transitions">
+      <Transitions>
+        <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.15" Easing="CubicEaseOut" />
+      </Transitions>
+    </Setter>
+  </Style>
+  <Style Selector="Button.ScoreCardButton:pointerover">
+    <Setter Property="RenderTransform" Value="scale(1.02)" />
+  </Style>
+  <Style Selector="Button.ScoreCardButton:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="Transparent" />
+  </Style>
+
+  <Style Selector="Border.ScoreCard">
+    <Setter Property="Width" Value="270" />
+    <Setter Property="Height" Value="190" />
+    <Setter Property="CornerRadius" Value="{StaticResource CardCornerRadius}" />
+    <Setter Property="BoxShadow" Value="0 4 16 0 #40000000" />
+  </Style>
+  <Style Selector="Button.ScoreCardButton:pointerover Border.ScoreCard">
+    <Setter Property="BoxShadow" Value="0 8 24 0 #60FF66AA" />
+  </Style>
+
+  <Style Selector="Border.RankBadge">
+    <Setter Property="CornerRadius" Value="8" />
+    <Setter Property="Padding" Value="8,3" />
+  </Style>
+
+  <Style Selector="Border.ReplayBadge">
+    <Setter Property="CornerRadius" Value="8" />
+    <Setter Property="Width" Value="26" />
+    <Setter Property="Height" Value="26" />
+    <Setter Property="Background" Value="#33000000" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+
+  <Style Selector="Border.ModBadge">
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="Padding" Value="5,2" />
+    <Setter Property="Background" Value="#33000000" />
+  </Style>
+
+  <!-- Score details overlay -->
+  <Style Selector="Border.DetailsPanel">
+    <Setter Property="Width" Value="640" />
+    <Setter Property="MaxHeight" Value="720" />
+    <Setter Property="CornerRadius" Value="{StaticResource DialogCornerRadius}" />
+    <Setter Property="Background" Value="{StaticResource CardBackgroundBrush}" />
+    <Setter Property="BoxShadow" Value="0 16 48 0 #80000000" />
+    <Setter Property="ClipToBounds" Value="True" />
+  </Style>
+
+  <Style Selector="Border.DetailsHero">
+    <Setter Property="Height" Value="220" />
+  </Style>
+
+  <Style Selector="Border.StatTile">
+    <Setter Property="Background" Value="{StaticResource ElevatedCardBrush}" />
+    <Setter Property="CornerRadius" Value="{StaticResource ButtonCornerRadius}" />
+    <Setter Property="Padding" Value="12,8" />
+    <Setter Property="Margin" Value="0,0,8,8" />
+    <Setter Property="MinWidth" Value="120" />
+  </Style>
+
+  <!-- Filled accent button (Analyze Replay) -->
+  <Style Selector="Button.Accent">
+    <Setter Property="Background" Value="{StaticResource PrimaryAccentBrush}" />
+    <Setter Property="Foreground" Value="{StaticResource WindowBackgroundBrush}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="CornerRadius" Value="{StaticResource ButtonCornerRadius}" />
+    <Setter Property="Padding" Value="16,8" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Transitions">
+      <Transitions>
+        <BrushTransition Property="Background" Duration="0:0:0.15" />
+      </Transitions>
+    </Setter>
+  </Style>
+  <Style Selector="Button.Accent:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="{StaticResource SecondaryAccentBrush}" />
+  </Style>
+  <Style Selector="Button.Accent:disabled">
+    <Setter Property="Opacity" Value="0.5" />
+  </Style>
+
+  <!-- Animated accent progress bar (Analyze Scores / Analyze Replay) -->
+  <Style Selector="ProgressBar.Accent">
+    <Setter Property="Background" Value="{StaticResource CardBackgroundBrush}" />
+    <Setter Property="Foreground" Value="{StaticResource PrimaryAccentBrush}" />
+    <Setter Property="CornerRadius" Value="3" />
+  </Style>
+
+</Styles>

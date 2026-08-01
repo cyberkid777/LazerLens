@@ -1,0 +1,254 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:OsuMetric.Core.ViewModels"
+             xmlns:ic="using:FluentIcons.Avalonia"
+             xmlns:conv="using:OsuMetric.Desktop.Converters"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="640" d:DesignHeight="700"
+             x:DataType="vm:ScoreDetailsViewModel"
+             x:Class="OsuMetric.Desktop.Views.ScoreDetailsView">
+
+    <Border Classes="DetailsPanel">
+        <ScrollViewer>
+            <StackPanel Spacing="16" Margin="0,0,0,20">
+
+                <!-- Hero header -->
+                <Border Classes="DetailsHero" ClipToBounds="True">
+                    <Grid RowDefinitions="*,Auto">
+
+                        <Image x:Name="BackgroundImageElement" Grid.RowSpan="2"
+                               Stretch="UniformToFill" Opacity="0">
+                            <Image.Transitions>
+                                <Transitions>
+                                    <DoubleTransition Property="Opacity" Duration="0:0:0.25" />
+                                </Transitions>
+                            </Image.Transitions>
+                        </Image>
+
+                        <Border Grid.RowSpan="2">
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0%,20%" EndPoint="0%,100%">
+                                    <GradientStop Color="#330B0D10" Offset="0" />
+                                    <GradientStop Color="#EE0B0D10" Offset="1" />
+                                </LinearGradientBrush>
+                            </Border.Background>
+                        </Border>
+
+                        <Button Classes="Icon" Grid.Row="0"
+                                HorizontalAlignment="Right" VerticalAlignment="Top" Margin="10"
+                                ToolTip.Tip="Close"
+                                Command="{Binding CloseCommand}">
+                            <ic:SymbolIcon Symbol="Dismiss" IconVariant="Regular" FontSize="16" />
+                        </Button>
+
+                        <StackPanel Grid.Row="1" Margin="20,0,20,16" Spacing="4">
+                            <TextBlock Text="{Binding Title}" Classes="SectionTitle" TextWrapping="Wrap" />
+                            <TextBlock Text="{Binding Artist}" Classes="Caption" />
+
+                            <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,6,0,0">
+                                <Border Classes="RankBadge" Background="{Binding Rank, Converter={x:Static conv:RankToBrushConverter.Instance}}">
+                                    <TextBlock Text="{Binding Rank}" FontWeight="Bold" FontSize="13"
+                                               Foreground="{StaticResource WindowBackgroundBrush}" />
+                                </Border>
+                                <TextBlock Text="{Binding Difficulty}" Classes="Caption" VerticalAlignment="Center" />
+                                <TextBlock Text="{Binding Stars, StringFormat=N2}" Classes="Caption" VerticalAlignment="Center" />
+                                <TextBlock Text="{Binding Accuracy, StringFormat=P2}" Classes="Caption" VerticalAlignment="Center" />
+                                <TextBlock Text="{Binding PP, Converter={x:Static conv:PPTextConverter.Instance}}" Classes="Caption" VerticalAlignment="Center" />
+                            </StackPanel>
+
+                            <ItemsControl ItemsSource="{Binding Mods}" Margin="0,4,0,0">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <StackPanel Orientation="Horizontal" Spacing="4" />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:CompileBindings="False">
+                                        <Border Classes="ModBadge">
+                                            <TextBlock Text="{Binding}" Classes="Caption" FontSize="11" />
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- Statistics -->
+                <StackPanel Margin="20,0" Spacing="10">
+                    <TextBlock Text="Statistics" Classes="CardTitle" />
+                    <WrapPanel>
+                        <Border Classes="StatTile">
+                            <StackPanel>
+                                <TextBlock Text="Accuracy" Classes="Caption" />
+                                <TextBlock Text="{Binding Accuracy, StringFormat=P2}" Classes="CardTitle" FontSize="16" />
+                            </StackPanel>
+                        </Border>
+                        <Border Classes="StatTile">
+                            <StackPanel>
+                                <TextBlock Text="PP" Classes="Caption" />
+                                <TextBlock Text="{Binding PP, Converter={x:Static conv:PPTextConverter.Instance}}" Classes="CardTitle" FontSize="16" />
+                            </StackPanel>
+                        </Border>
+                        <Border Classes="StatTile">
+                            <StackPanel>
+                                <TextBlock Text="Combo" Classes="Caption" />
+                                <StackPanel Orientation="Horizontal" Spacing="2">
+                                    <TextBlock Text="{Binding Combo}" Classes="CardTitle" FontSize="16" />
+                                    <TextBlock Text="/" Classes="CardTitle" FontSize="16" />
+                                    <TextBlock Text="{Binding MaxComboPossible}" Classes="CardTitle" FontSize="16" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                        <Border Classes="StatTile">
+                            <StackPanel>
+                                <TextBlock Text="Misses" Classes="Caption" />
+                                <TextBlock Text="{Binding Misses}" Classes="CardTitle" FontSize="16" />
+                            </StackPanel>
+                        </Border>
+                        <Border Classes="StatTile">
+                            <StackPanel>
+                                <TextBlock Text="Combo efficiency" Classes="Caption" />
+                                <TextBlock Text="{Binding ComboEfficiency, StringFormat=P0}" Classes="CardTitle" FontSize="16" />
+                            </StackPanel>
+                        </Border>
+                        <Border Classes="StatTile">
+                            <StackPanel>
+                                <TextBlock Text="Miss rate" Classes="Caption" />
+                                <TextBlock Text="{Binding MissRate, StringFormat=P1}" Classes="CardTitle" FontSize="16" />
+                            </StackPanel>
+                        </Border>
+                        <Border Classes="StatTile">
+                            <StackPanel>
+                                <TextBlock Text="Perfect rate" Classes="Caption" />
+                                <TextBlock Text="{Binding PerfectRate, StringFormat=P1}" Classes="CardTitle" FontSize="16" />
+                            </StackPanel>
+                        </Border>
+                        <Border Classes="StatTile">
+                            <StackPanel>
+                                <TextBlock Text="Great rate" Classes="Caption" />
+                                <TextBlock Text="{Binding GreatRate, StringFormat=P1}" Classes="CardTitle" FontSize="16" />
+                            </StackPanel>
+                        </Border>
+                    </WrapPanel>
+                </StackPanel>
+
+                <!-- Replay metrics -->
+                <StackPanel Margin="20,0" Spacing="10" IsVisible="{Binding HasReplay}">
+                    <TextBlock Text="Replay Metrics" Classes="CardTitle" />
+
+                    <!-- Не разобрано ещё — предложение запустить анализ -->
+                    <StackPanel Spacing="10" IsVisible="{Binding !HasReplayMetrics}">
+                        <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center"
+                                    IsVisible="{Binding !IsAnalyzingReplay}">
+                            <Button Classes="Accent" Content="Analyze Replay"
+                                    Command="{Binding AnalyzeReplayCommand}"
+                                    IsEnabled="{Binding CanAnalyzeReplay}" />
+                            <TextBlock Classes="Caption" TextWrapping="Wrap" MaxWidth="360" VerticalAlignment="Center"
+                                       Text="Runs a local headless simulation of the replay to get real UR, hit offsets and stability — takes ~15-20s." />
+                        </StackPanel>
+
+                        <StackPanel Spacing="6" IsVisible="{Binding IsAnalyzingReplay}">
+                            <TextBlock Text="{Binding ReplayAnalysisStage}" Classes="Caption" />
+                            <ProgressBar Classes="Accent" Height="6" IsIndeterminate="True" />
+                        </StackPanel>
+                    </StackPanel>
+
+                    <!-- Уже разобрано -->
+                    <WrapPanel IsVisible="{Binding HasReplayMetrics}">
+                        <Border Classes="StatTile">
+                            <StackPanel>
+                                <TextBlock Text="Unstable rate" Classes="Caption" />
+                                <TextBlock Text="{Binding UnstableRate, StringFormat=N2}" Classes="CardTitle" FontSize="16" />
+                            </StackPanel>
+                        </Border>
+                        <Border Classes="StatTile">
+                            <StackPanel>
+                                <TextBlock Text="Mean offset (ms)" Classes="Caption" />
+                                <TextBlock Text="{Binding MeanHitOffsetMs, StringFormat=N1}" Classes="CardTitle" FontSize="16" />
+                            </StackPanel>
+                        </Border>
+                        <Border Classes="StatTile">
+                            <StackPanel>
+                                <TextBlock Text="Aim consistency" Classes="Caption" />
+                                <TextBlock Text="{Binding AimConsistency, StringFormat=P1}" Classes="CardTitle" FontSize="16" />
+                            </StackPanel>
+                        </Border>
+                        <Border Classes="StatTile">
+                            <StackPanel>
+                                <TextBlock Text="Finger coordination" Classes="Caption" />
+                                <TextBlock Text="{Binding ColCoordinationScore, StringFormat=P1}" Classes="CardTitle" FontSize="16" />
+                            </StackPanel>
+                        </Border>
+                    </WrapPanel>
+                </StackPanel>
+
+                <!-- Skill analysis -->
+                <StackPanel Margin="20,0" Spacing="8">
+                    <TextBlock Text="Skill Analysis" Classes="CardTitle" />
+                    <ItemsControl ItemsSource="{Binding Skills}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:SkillDisplayItem">
+                                <Grid ColumnDefinitions="150,*,50" Margin="0,4">
+                                    <TextBlock Grid.Column="0" Text="{Binding Name}" Classes="Caption" VerticalAlignment="Center" />
+                                    <ProgressBar Grid.Column="1" Minimum="0" Maximum="1" Value="{Binding Value, Mode=OneWay}"
+                                                 Height="8" Margin="8,0" Foreground="{StaticResource PrimaryAccentBrush}" />
+                                    <TextBlock Grid.Column="2" Text="{Binding Value, StringFormat=P0}" Classes="Caption"
+                                               HorizontalAlignment="Right" VerticalAlignment="Center" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <StackPanel Orientation="Horizontal" Spacing="20" Margin="0,4,0,0">
+                        <TextBlock Classes="Caption">
+                            <Run Text="Primary: " /><Run Text="{Binding PrimarySkill}" />
+                        </TextBlock>
+                        <TextBlock Classes="Caption">
+                            <Run Text="Weakest: " /><Run Text="{Binding WeakestSkill}" />
+                        </TextBlock>
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- Beatmap information -->
+                <StackPanel Margin="20,0" Spacing="10">
+                    <TextBlock Text="Beatmap Information" Classes="CardTitle" />
+                    <UniformGrid Columns="4" Rows="2">
+                        <StackPanel Margin="0,0,0,8">
+                            <TextBlock Text="BPM" Classes="Caption" />
+                            <TextBlock Text="{Binding BPM, StringFormat=N0}" Classes="CardTitle" FontSize="14" />
+                        </StackPanel>
+                        <StackPanel Margin="0,0,0,8">
+                            <TextBlock Text="AR" Classes="Caption" />
+                            <TextBlock Text="{Binding AR, StringFormat=N1}" Classes="CardTitle" FontSize="14" />
+                        </StackPanel>
+                        <StackPanel Margin="0,0,0,8">
+                            <TextBlock Text="OD" Classes="Caption" />
+                            <TextBlock Text="{Binding OD, StringFormat=N1}" Classes="CardTitle" FontSize="14" />
+                        </StackPanel>
+                        <StackPanel Margin="0,0,0,8">
+                            <TextBlock Text="CS" Classes="Caption" />
+                            <TextBlock Text="{Binding CS, StringFormat=N1}" Classes="CardTitle" FontSize="14" />
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="HP" Classes="Caption" />
+                            <TextBlock Text="{Binding HP, StringFormat=N1}" Classes="CardTitle" FontSize="14" />
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="Length" Classes="Caption" />
+                            <TextBlock Text="{Binding LengthFormatted}" Classes="CardTitle" FontSize="14" />
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="Objects" Classes="Caption" />
+                            <TextBlock Text="{Binding Objects}" Classes="CardTitle" FontSize="14" />
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="Status" Classes="Caption" />
+                            <TextBlock Text="{Binding Status}" Classes="CardTitle" FontSize="14" />
+                        </StackPanel>
+                    </UniformGrid>
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+    </Border>
+</UserControl>

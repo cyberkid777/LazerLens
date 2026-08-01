@@ -1,0 +1,95 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:models="using:OsuMetric.Core.Models"
+             xmlns:ic="using:FluentIcons.Avalonia"
+             xmlns:conv="using:OsuMetric.Desktop.Converters"
+             xmlns:local="using:OsuMetric.Desktop.Controls"
+             x:DataType="models:CachedScore"
+             x:Class="OsuMetric.Desktop.Controls.ScoreCard">
+    <Button Classes="ScoreCardButton"
+            Command="{Binding $parent[local:ScoreCard].SelectCommand}"
+            CommandParameter="{Binding}">
+        <Border Classes="ScoreCard" ClipToBounds="True">
+            <Grid RowDefinitions="*,Auto">
+
+                <Border Grid.Row="0" Grid.RowSpan="2">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+                            <GradientStop Color="{StaticResource ElevatedCardColor}" Offset="0" />
+                            <GradientStop Color="{StaticResource CardBackgroundColor}" Offset="1" />
+                        </LinearGradientBrush>
+                    </Border.Background>
+                </Border>
+
+                <Image x:Name="BackgroundImageElement" Grid.Row="0" Grid.RowSpan="2"
+                       Source="{Binding $parent[local:ScoreCard].BackgroundImage}"
+                       Stretch="UniformToFill" Opacity="0">
+                    <Image.Transitions>
+                        <Transitions>
+                            <DoubleTransition Property="Opacity" Duration="0:0:0.25" />
+                        </Transitions>
+                    </Image.Transitions>
+                </Image>
+
+                <Border Grid.Row="0" Grid.RowSpan="2">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0%,35%" EndPoint="0%,100%">
+                            <GradientStop Color="#000B0D10" Offset="0" />
+                            <GradientStop Color="#DD0B0D10" Offset="1" />
+                        </LinearGradientBrush>
+                    </Border.Background>
+                </Border>
+
+                <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="6"
+                            HorizontalAlignment="Right" VerticalAlignment="Top" Margin="10">
+                    <Border Classes="ReplayBadge" IsVisible="{Binding HasReplay}"
+                            ToolTip.Tip="Replay available">
+                        <ic:SymbolIcon Symbol="Video" IconVariant="Filled" FontSize="13"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center"
+                                       Foreground="{StaticResource TextPrimaryBrush}" />
+                    </Border>
+                    <Border Classes="RankBadge" Background="{Binding Rank, Converter={x:Static conv:RankToBrushConverter.Instance}}">
+                        <TextBlock Text="{Binding Rank}" FontWeight="Bold" FontSize="13"
+                                   Foreground="{StaticResource WindowBackgroundBrush}" />
+                    </Border>
+                </StackPanel>
+
+                <StackPanel Grid.Row="1" Margin="14,0,14,12" Spacing="3">
+                    <TextBlock Text="{Binding Title}" Classes="CardTitle" FontSize="16"
+                               TextTrimming="CharacterEllipsis" />
+                    <TextBlock Text="{Binding Artist}" Classes="Caption"
+                               TextTrimming="CharacterEllipsis" />
+
+                    <Grid ColumnDefinitions="*,Auto" Margin="0,4,0,0">
+                        <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="10">
+                            <StackPanel Orientation="Horizontal" Spacing="4">
+                                <ic:SymbolIcon Symbol="Star" IconVariant="Filled" FontSize="12"
+                                               Foreground="{StaticResource WarningBrush}" />
+                                <TextBlock Text="{Binding Stars, StringFormat=N2}" Classes="Caption" />
+                            </StackPanel>
+                            <TextBlock Text="{Binding Accuracy, StringFormat=P2}" Classes="Caption" />
+                            <TextBlock Text="{Binding PP, Converter={x:Static conv:PPTextConverter.Instance}}" Classes="Caption" />
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4">
+                            <ItemsControl ItemsSource="{Binding Mods}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <StackPanel Orientation="Horizontal" Spacing="3" />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:CompileBindings="False">
+                                        <Border Classes="ModBadge">
+                                            <TextBlock Text="{Binding}" Classes="Caption" FontSize="11" />
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Button>
+</UserControl>
